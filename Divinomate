@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Divino Mate - Equipos y Accesorios</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Open+Sans&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3A5A40;
+            --secondary: #588157;
+            --accent: #A3B18A;
+            --light: #DAD7CD;
+        }
+        
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: #333;
+        }
+        
+        h1, h2, h3 {
+            font-family: 'Montserrat', sans-serif;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .mate-type-btn.active {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        #cart-overlay {
+            transition: all 0.3s ease;
+        }
+
+        .cart-open #cart-overlay {
+            opacity: 1;
+            pointer-events: all;
+        }
+    </style>
+</head>
+<body class="bg-gray-50">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-md">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <div class="flex items-center space-x-2">
+                <img src="https://placehold.co/50x50" alt="Logo de Divino Mate con ilustración de mate y bombilla sobre fondo verde claro" class="h-12">
+                <span class="text-xl font-bold text-green-800">Divino Mate</span>
+            </div>
+            <div class="flex items-center space-x-6">
+                <a href="#productos" class="text-gray-700 hover:text-green-700">Productos</a>
+                <a href="#cuidados" class="text-gray-700 hover:text-green-700">Cuidados</a>
+                <a href="#contacto" class="text-gray-700 hover:text-green-700">Contacto</a>
+                <button id="cart-btn" class="relative p-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-green-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                    </svg>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-green-700 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="bg-gradient-to-r from-green-700 to-green-900 text-white py-20">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl md:text-5xl font-bold mb-4">Divino Mate</h1>
+            <p class="text-xl md:text-2xl mb-8">Los mejores equipos y accesorios para disfrutar de un mate perfecto</p>
+            <a href="#productos" class="bg-white text-green-800 font-bold py-3 px-6 rounded-lg hover:bg-green-100 transition duration-300 inline-block">Ver Productos</a>
+        </div>
+    </section>
+
+    <!-- Productos -->
+    <section id="productos" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-green-800">Nuestros Productos</h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Producto 1 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x600" alt="Mate tradicional de calabaza con virola de alpaca y base de cuero negro" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Mate Calabaza Premium</h3>
+                        <p class="text-gray-600 mb-4">Mate artesanal de calabaza curada con virola de alpaca y base de cuero.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-700">$8,990</span>
+                            <button onclick="addToCart(1, 'Mate Calabaza Premium', 8990, 'https://placehold.co/600x600')" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 transition">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 2 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x600" alt="Juego completo de mate incluye mate de madera, termo negro y bombilla de acero inoxidable" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Kit Mate Completo</h3>
+                        <p class="text-gray-600 mb-4">Incluye mate de algarrobo, termo 1L y bombilla de acero inoxidable.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-700">$15,990</span>
+                            <button onclick="addToCart(2, 'Kit Mate Completo', 15990, 'https://placehold.co/600x600')" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 transition">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 3 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x600" alt="Bombilla pico de loro de alpaca con detalles grabados artesanales" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Bombilla Pico de Loro</h3>
+                        <p class="text-gray-600 mb-4">Bombilla artesanal de alpaca con diseño tradicional pico de loro.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-700">$6,490</span>
+                            <button onclick="addToCart(3, 'Bombilla Pico de Loro', 6490, 'https://placehold.co/600x600')" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 transition">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 4 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x600" alt="Termo de acero inoxidable color negro mate con capacidad de 1 litro y base antideslizante" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Termo Stanley 1L</h3>
+                        <p class="text-gray-600 mb-4">Termo premium de acero inoxidable, mantiene la temperatura por horas.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-700">$22,990</span>
+                            <button onclick="addToCart(4, 'Termo Stanley 1L', 22990, 'https://placehold.co/600x600')" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 transition">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 5 -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300">
+                    <div class="h-64 overflow-hidden">
+                        <img src="https://placehold.co/600x600" alt="Set de yerbera y azucarera de cerámica artesanal con motivos tradicionales" class="w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2">Set Yerbera y Azucarera</h3>
+                        <p class="text-gray-600 mb-4">Juego de cerámica artesanal para guardar yerba y azúcar.</p>
+                        <div class="flex justify-between items-center">
+                            <span class="text-2xl font-bold text-green-700">$12,490</span>
+                            <button onclick="addToCart(5, 'Set Yerbera y Azucarera', 12490, 'https://placehold.co/600x600')" class="bg-green-700 text-white px-4 py-2 rounded hover:bg-green-800 transition">Agregar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Producto 6 (Formulario para agregar nuevo producto) -->
+                <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 p-6 flex flex-col justify-center">
+                    <h3 class="text-xl font-bold mb-4 text-center text-green-700">Agregar Nuevo Producto</h3>
+                    <form id="add-product-form" class="space-y-4">
+                        <div>
+                            <label for="product-name" class="block text-sm font-medium text-gray-700">Nombre</label>
+                            <input type="text" id="product-name" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-green-500 focus:border-green-500">
+                        </div>
+                        <div>
+                            <label for="product-price" class="block text-sm font-medium text-gray-700">Precio</label>
+                            <input type="number" id="product-price" required class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-green-500 focus:border-green-500">
+                        </div>
+                        <div>
+                            <label for="product-description" class="block text-sm font-medium text-gray-700">Descripción</label>
+                            <textarea id="product-description" class="mt-1 block w-full border border-gray-300 rounded-md shadow-sm py-2 px-3 focus:outline-none focus:ring-green-500 focus:border-green-500"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-green-700 text-white py-2 px-4 rounded-md hover:bg-green-800 transition duration-300">Agregar Producto</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cómo curar tu mate -->
+    <section id="cuidados" class="py-16 bg-white">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-green-800">Cómo curar tu mate</h2>
+            
+            <div class="mb-8 flex flex-wrap justify-center gap-2">
+                <button onclick="showCareInfo('calabaza')" class="mate-type-btn bg-green-100 text-green-800 px-4 py-2 rounded-full hover:bg-green-200 transition active">Calabaza</button>
+                <button onclick="showCareInfo('algarrobo')" class="mate-type-btn bg-green-100 text-green-800 px-4 py-2 rounded-full hover:bg-green-200 transition">Algarrobo</button>
+                <button onclick="showCareInfo('vidrio')" class="mate-type-btn bg-green-100 text-green-800 px-4 py-2 rounded-full hover:bg-green-200 transition">Vidrio</button>
+                <button onclick="showCareInfo('ceramica')" class="mate-type-btn bg-green-100 text-green-800 px-4 py-2 rounded-full hover:bg-green-200 transition">Cerámica</button>
+                <button onclick="showCareInfo('metal')" class="mate-type-btn bg-green-100 text-green-800 px-4 py-2 rounded-full hover:bg-green-200 transition">Metal</button>
+            </div>
+            
+            <div id="care-info" class="bg-green-50 rounded-lg p-6">
+                <div id="calabaza-care" class="care-content">
+                    <h3 class="text-xl font-bold mb-4 text-green-700">Cómo curar un mate de calabaza</h3>
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li>Llenar el mate con yerba usada hasta el brado y agregar agua caliente (no hirviendo).</li>
+                        <li>Dejar reposar por 24 horas. La yerba protegerá las paredes internas del mate.</li>
+                        <li>Vaciar y raspar suavemente el interior con una cucharita para eliminar restos de pulpa.</li>
+                        <li>Repetir el proceso 2-3 veces hasta que el mate no agregue sabor al agua.</li>
+                        <li>Secar al aire libre boca abajo después de cada uso.</li>
+                        <li>Para mantenerlo, evitar lavar con jabón y secar completamente después de usar.</li>
+                    </ol>
+                </div>
+                
+                <div id="algarrobo-care" class="care-content hidden">
+                    <h3 class="text-xl font-bold mb-4 text-green-700">Cómo curar un mate de algarrobo</h3>
+                    <ol class="list-decimal pl-5 space-y-2">
+                        <li>Lavar el mate con agua tibia para eliminar impurezas y secar completamente.</li>
+                        <li>Frotar el interior con una cucharadita de aceite de oliva o girasol usando un papel absorbente.</li>
+                        <li>Dejar absorber el aceite durante 2-3 horas.</li>
+                        <li>Llenar con yerba usada y agua caliente, dejando reposar 12 horas.</li>
+                        <li>Repetir el proceso 2 veces para formar una buena capa protectora.</li>
+                        <li>Secar completamente entre usos y guardar en lugar ventilado.</li>
+                    </ol>
+                </div>
+                
+                <div id="vidrio-care" class="care-content hidden">
+                    <h3 class="text-xl font-bold mb-4 text-green-700">Cuidado para mates de vidrio</h3>
+                    <p class="mb-4">Los mates de vidrio no requieren curado tradicional pero estos consejos te ayudarán:</p>
+                    <ul class="list-disc pl-5 space-y-2">
+                        <li>Lavar con agua caliente y jabón neutro después de cada uso.</li>
+                        <li>Secar completamente para evitar manchas de agua.</li>
+                        <li>Evitar cambios bruscos de temperatura que puedan agrietar el vidrio.</li>
+                        <li>Para realzar el sabor, puedes "curarlo" simbólicamente llenándolo con yerba y agua caliente por unas horas antes del primer uso.</li>
+                    </ul>
+                </div>
+                
+                <!-- Resto de los contenidos de cuidado se muestran alternativamente con JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Contacto -->
+    <section id="contacto" class="py-16 bg-gray-50">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12 text-green-800">Contacto</h2>
+            
+            <div class="max-w-3xl mx-auto bg-white rounded-lg shadow-md overflow-hidden">
+                <div class="md:flex">
+                    <div class="md:w-1/2 p-8 bg-green-700 text-white">
+                        <h3 class="text-xl font-bold mb-4">Información de Contacto</h3>
+                        <p class="mb-6">¿Tienes dudas sobre nuestros productos o necesitas asesoría? Contáctanos por WhatsApp:</p>
+                        
+                        <div class="space-y-4">
+                            <div>
+                                <h4 class="font-bold">Ventas</h4>
+                                <button onclick="contactWhatsApp('5491112345678', 'Ventas')" class="mt-1 flex items-center text-green-100 hover:text-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                    +54 9 11 1234-5678
+                                </button>
+                            </div>
+                            <div>
+                                <h4 class="font-bold">Atención al Cliente</h4>
+                                <button onclick="contactWhatsApp('5491187654321', 'Atención al Cliente')" class="mt-1 flex items-center text-green-100 hover:text-white">
+                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z" />
+                                    </svg>
+                                    +54 9 11 8765-4321
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <h4 class="font-bold mb-2">Medios de Pago</h4>
+                            <ul class="list-disc pl-5 text-sm space-y-1">
+                                <li>Efectivo</li>
+                                <li>Transferencia bancaria</li>
+                                <li>Mercado Pago</li>
+                                <li>Tarjetas de crédito/débito (hasta 12 cuotas)</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="md:w-1/2 p-8">
+                        <h3 class="text-xl font-bold mb-4 text-gray-800">Preguntas Frecuentes</h3>
+                        
+                        <div class="space-y-4">
+                            <div class="border-b pb-4">
+                                <h4 class="font-bold text-gray-700">¿Hacen envíos a todo el país?</h4>
+                                <p class="mt-1 text-gray-600">Sí, realizamos envíos a todo el territorio nacional con diferentes opciones de transporte.</p>
+                            </div>
+                            
+                            <div class="border-b pb-4">
+                                <h4 class="font-bold text-gray-700">¿Cuál es el plazo de entrega?</h4>
+                                <p class="mt-1 text-gray-600">Los pedidos se despachan en 24-48 horas hábiles. El tiempo de entrega varía según la localidad.</p>
+                            </div>
+                            
+                            <div class="border-b pb-4">
+                                <h4 class="font-bold text-gray-700">¿Ofrecen garantía en los productos?</h4>
+                                <p class="mt-1 text-gray-600">Todos nuestros productos tienen garantía de 6 meses contra defectos de fabricación.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-green-900 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="mb-4 md:mb-0">
+                    <div class="flex items-center space-x-2">
+                        <img src="https://placehold.co/40x40" alt="Logo pequeño de Divino Mate en blanco" class="h-10">
+                        <span class="text-xl font-bold">Divino Mate</span>
+                    </div>
+                    <p class="mt-2 text-green-200">Los mejores mates y accesorios desde 2015</p>
+                </div>
+                
+                <div class="flex space-x-4">
+                    <a href="#" class="text-green-200 hover:text-white">Términos y Condiciones</a>
+                    <a href="#" class="text-green-200 hover:text-white">Política de Privacidad</a>
+                </div>
+            </div>
+            
+            <div class="mt-8 pt-8 border-t border-green-800 text-center text-green-300 text-sm">
+                <p>© 2023 Divino Mate. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Carrito de Compras Overlay -->
+    <div id="cart-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 hidden">
+        <div class="absolute right-0 top-0 h-full w-full md:w-1/2 lg:w-1/3 bg-white shadow-lg overflow-y-auto">
+            <div class="p-6">
+                <div class="flex justify-between items-center mb-6">
+                    <h3 class="text-xl font-bold">Tu Carrito</h3>
+                    <button id="close-cart" class="text-gray-500 hover:text-gray-700">
+                        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+                        </svg>
+                    </button>
+                </div>
+                
+                <div id="cart-items" class="space-y-4">
+                    <!-- Los items del carrito se agregan dinámicamente aquí -->
+                    <p id="empty-cart-message" class="text-gray-500 text-center">Tu carrito está vacío</p>
+                </div>
+                
+                <div class="mt-8 border-t pt-4">
+                    <div class="flex justify-between text-lg font-bold mb-6">
+                        <span>Total:</span>
+                        <span id="cart-total">$0</span>
+                    </div>
+                    
+                    <button id="checkout-btn" onclick="checkout()" class="w-full bg-green-700 text-white py-3 rounded-lg hover:bg-green-800 transition">
+                        Finalizar Compra
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Carrito de compras
+        let cart = [];
+        
+        // Elementos del DOM
+        const cartBtn = document.getElementById('cart-btn');
+        const cartOverlay = document.getElementById('cart-overlay');
+        const closeCartBtn = document.getElementById('close-cart');
+        const cartItemsContainer = document.getElementById('cart-items');
+        const cartTotal = document.getElementById('cart-total');
+        const cartCount = document.getElementById('cart-count');
+        const emptyCartMessage = document.getElementById('empty-cart-message');
+        const checkoutBtn = document.getElementById('checkout-btn');
+        const addProductForm = document.getElementById('add-product-form');
+        
+        // Mostrar/ocultar carrito
+        cartBtn.addEventListener('click', () => {
+            cartOverlay.classList.remove('hidden');
+        });
+        
+        closeCartBtn.addEventListener('click', () => {
+            cartOverlay.classList.add('hidden');
+        });
+        
+        // Cerrar carrito al hacer clic fuera
+        cartOverlay.addEventListener('click', (e) => {
+            if (e.target === cartOverlay) {
+                cartOverlay.classList.add('hidden');
+            }
+        });
+        
+        // Añadir producto al carrito
+        function addToCart(id, name, price, image) {
+            const existingItem = cart.find(item => item.id === id);
+            
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id,
+                    name,
+                    price,
+                    image,
+                    quantity: 1
+                });
+            }
+            
+            updateCart();
+            showCartNotification();
+            cartOverlay.classList.remove('hidden');
+        }
+        
+        // Mostrar notificación de producto agregado
+        function showCartNotification() {
+            const notification = document.createElement('div');
+            notification.className = 'fixed bottom-4 right-4 bg-green-700 text-white px-4 py-2 rounded-lg shadow-lg animate-bounce';
+            notification.textContent = 'Producto agregado al carrito';
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.remove();
+            }, 2000);
+        }
+        
+        // Actualizar vista del carrito
+        function updateCart() {
+            cartItemsContainer.innerHTML = '';
+            
+            if (cart.length === 0) {
+                emptyCartMessage.classList.remove('hidden');
+                cartCount.classList.add('hidden');
+                checkoutBtn.classList.add('opacity-50', 'cursor-not-allowed');
+            } else {
+                emptyCartMessage.classList.add('hidden');
+                cartCount.textContent = cart.reduce((total, item) => total + item.quantity, 0);
+                cartCount.classList.remove('hidden');
+                checkoutBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+                
+                cart.forEach(item => {
+                    const cartItem = document.createElement('div');
+                    cartItem.className = 'flex items-center justify-between border-b pb-4';
+                    
+                    cartItem.innerHTML = `
+                        <div class="flex items-center">
+                            <img src="${item.image}" alt="${item.name}" class="w-16 h-16 object-cover rounded">
+                            <div class="ml-4">
+                                <h4 class="font-bold">${item.name}</h4>
+                                <p class="text-gray-600">$${(item.price * item.quantity).toLocaleString()}</p>
+                            </div>
+                        </div>
+                        <div class="flex items-center">
+                            <button onclick="updateQuantity(${item.id}, -1)" class="text-gray-500 hover:text-gray-700 p-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 12H4" />
+                                </svg>
+                            </button>
+                            <span class="mx-2">${item.quantity}</span>
+                            <button onclick="updateQuantity(${item.id}, 1)" class="text-gray-500 hover:text-gray-700 p-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4" />
+                                </svg>
+                            </button>
+                            <button onclick="removeFromCart(${item.id})" class="ml-2 text-red-500 hover:text-red-700 p-1">
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+                                </svg>
+                            </button>
+                        </div>
+                    `;
+                    
+                    cartItemsContainer.appendChild(cartItem);
+                });
+            }
+            
+            // Actualizar total
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            cartTotal.textContent = `$${total.toLocaleString()}`;
+        }
+        
+        // Actualizar cantidad de un producto
+        function updateQuantity(id, change) {
+            const item = cart.find(item => item.id === id);
+            
+            if (item) {
+                item.quantity += change;
+                
+                if (item.quantity <= 0) {
+                    cart = cart.filter(item => item.id !== id);
+                }
+                
+                updateCart();
+            }
+        }
+        
+        // Eliminar producto del carrito
+        function removeFromCart(id) {
+            cart = cart.filter(item => item.id !== id);
+            updateCart();
+        }
+        
+        // Finalizar compra (redirige a WhatsApp)
+        function checkout() {
+            if (cart.length === 0) return;
+            
+            // Crear mensaje de WhatsApp
+            let message = "¡Hola Divino Mate! Quisiera comprar los siguientes productos:\n\n";
+            
+            cart.forEach(item => {
+                message += `- ${item.name} (x${item.quantity}): $${(item.price * item.quantity).toLocaleString()}\n`;
+            });
+            
+            const total = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+            message += `\nTotal: $${total.toLocaleString()}\n\nMis datos para el envío son:\n`;
+            message += "Nombre: [COMPLETAR]\n";
+            message += "Dirección: [COMPLETAR]\n";
+            message += "Localidad: [COMPLETAR]\n";
+            message += "Teléfono: [COMPLETAR]";
+            
+            // Codificar para URL
+            const encodedMessage = encodeURIComponent(message);
+            
+            // Redirigir a WhatsApp con el número de ventas
+            window.location.href = `https://wa.me/5491112345678?text=${encodedMessage}`;
+        }
+        
+        // Contactar a WhatsApp específico
+        function contactWhatsApp(phone, department) {
+            const message = `¡Hola Divino Mate! Me comunico por ${department}.`;
+            const encodedMessage = encodeURIComponent(message);
+            window.location.href = `https://wa.me/${phone}?text=${encodedMessage}`;
+        }
+        
+        // Mostrar información de cuidado según material
+        function showCareInfo(material) {
+            // Resetear botones activos
+            document.querySelectorAll('.mate-type-btn').forEach(btn => {
+                btn.classList.remove('active');
+                btn.classList.add('bg-green-100');
+                btn.classList.remove('bg-green-700', 'text-white');
+            });
+            
+            // Marcar botón activo
+            const activeBtn = document.querySelector(`button[onclick="showCareInfo('${material}')"]`);
+            activeBtn.classList.add('active', 'bg-green-700', 'text-white');
+            activeBtn.classList.remove('bg-green-100');
+            
+            // Ocultar todos los contenidos
+            document.querySelectorAll('.care-content').forEach(content => {
+                content.classList.add('hidden');
+            });
+            
+            // Mostrar el contenido seleccionado
+            document.getElementById(`${material}-care`).classList.remove('hidden');
+        }
+        
+        // Agregar nuevo producto (demo)
+        addProductForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('product-name').value;
+            const price = parseInt(document.getElementById('product-price').value);
+            const description = document.getElementById('product-description').value;
+            
+            // En una implementación real, aquí se enviaría a una base de datos
+            // Por ahora solo mostramos una alerta
+            
+            alert(`Producto "${name}" agregado correctamente con precio $${price}`);
+            
+            // Limpiar el formulario
+            this.reset();
+        });
+        
+        // Inicializar carrito
+        updateCart();
+    </script>
+</body>
+</html>
+
